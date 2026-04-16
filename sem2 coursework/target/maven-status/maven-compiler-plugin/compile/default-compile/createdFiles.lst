@@ -1,8 +1,0 @@
-com\projectname\controllers\RegisterServlet.class
-com\projectname\model\UserModel.class
-com\projectname\controllers\LoginServlet.class
-com\projectname\controllers\LogoutServlet.class
-com\projectname\service\UserService.class
-com\projectname\config\DBConfig.class
-com\projectname\controllers\DashboardServlet.class
-com\projectname\controllers\HomeServlet.class
