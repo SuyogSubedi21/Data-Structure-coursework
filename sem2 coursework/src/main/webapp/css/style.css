@@ -19,6 +19,9 @@ body {
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
     color: var(--text);
     background: linear-gradient(145deg, #eef8f6 0%, #f9fbff 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
@@ -30,39 +33,111 @@ body {
 .site-header {
     background: var(--card);
     border-bottom: 1px solid #dde3eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-.site-header .container {
+.hdr-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    padding-block: 0.75rem;
 }
 
 .brand {
     color: var(--brand-dark);
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
+    font-size: 1.15rem;
     letter-spacing: 0.3px;
+    flex-shrink: 0;
 }
 
 .nav {
     display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
 }
 
-.nav a {
+.nav-link {
     text-decoration: none;
-    color: var(--brand-dark);
+    color: var(--muted);
     font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.15s;
 }
+.nav-link:hover { color: var(--brand-dark); background: #f0faf8; }
+.nav-link.active { color: var(--brand-dark); background: #e0f2ef; }
+
+.nav-cart-icon {
+    position: relative;
+    text-decoration: none;
+    font-size: 1.3rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    transition: background 0.15s;
+    margin-left: 0.25rem;
+}
+.nav-cart-icon:hover { background: #f0faf8; }
+
+.cart-badge {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.nav-user-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.nav-user {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.btn-logout {
+    background: var(--brand);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: background 0.15s;
+}
+.btn-logout:hover { background: var(--brand-dark); }
 
 .main {
-    min-height: calc(100vh - 150px);
+    flex: 1;
     display: grid;
     place-items: center;
     padding: 2rem 1rem;
+}
+
+/* Auth pages (no header) */
+.auth-main {
+    flex: 1;
+    background: linear-gradient(145deg, #eef8f6 0%, #f9fbff 100%);
 }
 
 .card {

@@ -1,0 +1,65 @@
+/* ── Register Page ───────────────────────────────── */
+
+body {
+    background: linear-gradient(135deg, #1a1a4e 0%, #2d2d8f 50%, #3d5afe 100%);
+    min-height: 100vh;
+}
+
+.site-header {
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+}
+
+.site-header .brand,
+.site-header .nav a {
+    color: #ffffff;
+}
+
+.main {
+    padding: 3rem 1rem;
+    align-items: start;
+    padding-top: 4rem;
+}
+
+.card {
+    width: min(100%, 480px);
+    border-top: 4px solid #7c83fd;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    padding: 2rem;
+}
+
+.card h1 {
+    font-size: 1.8rem;
+    color: #2d2d8f;
+}
+
+input:focus {
+    outline: 2px solid #7c83fd;
+    border-color: #7c83fd;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #2d2d8f, #3d5afe);
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.site-footer {
+    background: transparent;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.site-footer .container {
+    color: rgba(255,255,255,0.6);
+}
+
+@media (max-width: 600px) {
+    .card { padding: 1.5rem; }
+    .main { padding-top: 2rem; }
+}

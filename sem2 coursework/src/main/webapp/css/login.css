@@ -1,0 +1,67 @@
+/* ── Login Page ─────────────────────────────────── */
+
+body {
+    background: linear-gradient(135deg, #0f3d38 0%, #186f65 50%, #1e8c7e 100%);
+    min-height: 100vh;
+}
+
+.site-header {
+    background: rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+}
+
+.site-header .brand,
+.site-header .nav a {
+    color: #ffffff;
+}
+
+.main {
+    padding: 3rem 1rem;
+}
+
+.card {
+    width: min(100%, 420px);
+    border-top: 4px solid #f9b572;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    padding: 2rem;
+}
+
+.card h1 {
+    font-size: 1.8rem;
+    color: #186f65;
+}
+
+.card .subtitle {
+    font-size: 0.95rem;
+}
+
+input:focus {
+    outline: 2px solid #f9b572;
+    border-color: #f9b572;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #186f65, #1e8c7e);
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    background: linear-gradient(90deg, #11544d, #186f65);
+}
+
+.site-footer {
+    background: transparent;
+    border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.site-footer .container {
+    color: rgba(255,255,255,0.6);
+}
+
+@media (max-width: 600px) {
+    .card { padding: 1.5rem; }
+}

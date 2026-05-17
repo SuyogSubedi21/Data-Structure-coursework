@@ -5,15 +5,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register</title>
+    <title>Register &ndash; KhajaHub</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/register.css">
 </head>
 <body>
-<%@ include file="header.jspf" %>
-<main class="main">
+<main class="main auth-main">
     <section class="card">
-        <h1>Create Account</h1>
-        <p class="subtitle">Register with your basic details.</p>
+        <h1>👤 Create Account</h1>
+        <p class="subtitle">Join KhajaHub and start ordering campus food today.</p>
 
         <c:if test="${not empty errorMessage}">
             <div class="alert alert-error">${errorMessage}</div>
@@ -32,8 +32,9 @@
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" placeholder="Choose a password" required>
             </div>
-            <button class="btn btn-primary" type="submit">Register</button>
+            <button class="btn btn-primary" type="submit">Create Account</button>
         </form>
+        <p class="center">Already have an account? <a href="${pageContext.request.contextPath}/login">Sign in</a></p>
     </section>
 </main>
 <%@ include file="footer.jspf" %>

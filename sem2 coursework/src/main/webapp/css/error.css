@@ -1,0 +1,50 @@
+/* ── Error Pages (404 / 500) ─────────────────────── */
+
+body {
+    background: linear-gradient(160deg, #fff5f5 0%, #ffeaea 100%);
+}
+
+.main {
+    padding: 4rem 1rem;
+}
+
+.card {
+    width: min(100%, 480px);
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(180, 35, 24, 0.1);
+    padding: 3rem 2rem;
+    border-top: 5px solid #b42318;
+}
+
+.card h1 {
+    font-size: 5rem;
+    font-weight: 900;
+    color: #b42318;
+    margin: 0 0 0.25rem;
+    line-height: 1;
+}
+
+.card .subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.card a {
+    display: inline-block;
+    background: #186f65;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.card a:hover {
+    background: #11544d;
+}
+
+@media (max-width: 600px) {
+    .card h1 { font-size: 4rem; }
+    .card { padding: 2rem 1.5rem; }
+}

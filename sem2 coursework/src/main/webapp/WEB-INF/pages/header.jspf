@@ -1,11 +1,40 @@
+<%
+    com.khajahub.model.UserModel _currentUser =
+        (com.khajahub.model.UserModel) session.getAttribute("loggedInUser");
+    @SuppressWarnings("unchecked")
+    java.util.Map<Integer, com.khajahub.model.CartItem> _navCart =
+        (java.util.Map<Integer, com.khajahub.model.CartItem>) session.getAttribute("cart");
+    int _cartCount = 0;
+    if (_navCart != null) {
+        for (com.khajahub.model.CartItem _ci : _navCart.values()) _cartCount += _ci.getQuantity();
+    }
+    String _reqURI = request.getRequestURI();
+%>
 <header class="site-header">
-    <div class="container">
-        <a class="brand" href="${pageContext.request.contextPath}/home">Student Portal</a>
+    <div class="container hdr-inner">
+        <a class="brand" href="<%=request.getContextPath()%>/home">&#127843; KhajaHub</a>
+        <% if (_currentUser != null && !"admin".equals(_currentUser.getRole())) { %>
         <nav class="nav">
-            <a href="${pageContext.request.contextPath}/home">Home</a>
-            <a href="${pageContext.request.contextPath}/login">Login</a>
-            <a href="${pageContext.request.contextPath}/register">Register</a>
-            <a href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+            <a href="<%=request.getContextPath()%>/home"   class="nav-link<%= _reqURI.endsWith("/home")   ? " active" : "" %>">Home</a>
+            <a href="<%=request.getContextPath()%>/menu"   class="nav-link<%= _reqURI.endsWith("/menu")   ? " active" : "" %>">Menu</a>
+            <a href="<%=request.getContextPath()%>/orders" class="nav-link<%= _reqURI.endsWith("/orders") ? " active" : "" %>">Orders</a>
+            <a href="<%=request.getContextPath()%>/menu" class="nav-cart-icon">
+                &#128722;
+                <% if (_cartCount > 0) { %><span class="cart-badge"><%= _cartCount %></span><% } %>
+            </a>
         </nav>
+        <div class="nav-user-area">
+            <span class="nav-user">&#128100; <%=_currentUser.getFullName()%></span>
+            <a class="btn-logout" href="<%=request.getContextPath()%>/logout">Logout</a>
+        </div>
+        <% } else if (_currentUser != null) { %>
+        <nav class="nav">
+            <a href="<%=request.getContextPath()%>/dashboard" class="nav-link active">Admin Panel</a>
+        </nav>
+        <div class="nav-user-area">
+            <span class="nav-user">&#128100; <%=_currentUser.getFullName()%></span>
+            <a class="btn-logout" href="<%=request.getContextPath()%>/logout">Logout</a>
+        </div>
+        <% } %>
     </div>
 </header>
